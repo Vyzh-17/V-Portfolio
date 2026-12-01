@@ -1264,27 +1264,6 @@ a {
   color: var(--ink-muted);
 }
 
-/* 02 / EXPERIENCE SPLIT STAGE */
-.experience-section {
-  background: var(--paper-soft);
-  border-top: 1px solid var(--line-dark);
-}
-
-.experience-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: end;
-  flex-wrap: wrap;
-  gap: 24px;
-  padding-top: 48px;
-}
-
-.experience-header p {
-  font-size: 12.5px;
-  color: var(--ink-muted);
-  margin: 0;
-}
-
 /* 02 / EXPERIENCE TIMELINE */
 .experience-section {
   background: var(--paper-soft);
@@ -3179,7 +3158,6 @@ a {
   }
 
   .intro-grid,
-  .experience-stage,
   .recognition-grid,
   .contact-grid {
     grid-template-columns: 1fr;
@@ -3229,14 +3207,26 @@ a {
   }
 }
 
-@media (max-width: 650px) {
+@media (max-width: 860px) {
   .topbar {
     height: 60px;
     padding: 0 5%;
   }
 
+  .wordmark {
+    font-size: 10px;
+    letter-spacing: 0.08em;
+  }
+
+  .wordmark span {
+    font-size: 20px;
+    margin-right: 6px;
+  }
+
   .menu-toggle {
-    display: block;
+    display: grid;
+    place-items: center;
+    padding: 6px;
   }
 
   .nav-links {
@@ -3245,115 +3235,621 @@ a {
     top: 60px;
     left: 0;
     right: 0;
-    padding: 22px 5%;
-    background: #0d1217;
+    padding: 14px 5% 20px;
+    background: rgba(11, 16, 20, 0.98);
+    backdrop-filter: blur(16px);
     flex-direction: column;
-    align-items: flex-start;
+    align-items: stretch;
+    gap: 0;
     border-bottom: 1px solid var(--line-light);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.45);
   }
 
   .nav-links.open {
     display: flex;
   }
 
+  .nav-links button {
+    width: 100%;
+    text-align: left;
+    font-size: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .nav-links .resume-link {
+    margin-top: 12px;
+    justify-content: center;
+    padding: 11px 14px;
+    font-size: 11px;
+  }
+}
+
+@media (max-width: 720px) {
+  /* Hero: clean vertical stack on mobile — zero overlaps */
   .exhibition {
-    height: calc(100svh - 60px);
-    min-height: 680px;
-  }
-
-  .gallery-wall {
-    width: 75%;
-    height: 65%;
-    opacity: 0.55;
-  }
-
-  .wall-left {
-    left: -27%;
-  }
-
-  .wall-right {
-    right: -27%;
-  }
-
-  .hero-window {
-    top: 10%;
-    width: 90vw;
-    height: 360px;
+    height: auto;
     min-height: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    padding: 28px 5% 40px;
   }
 
-  .window-content {
-    padding: 16px 5%;
-  }
-
-  .core-orb {
-    width: 85px;
-    height: 85px;
-  }
-
-  .window-bottom b {
-    font-size: 24px;
-  }
-
-  .telemetry-grid strong {
-    font-size: 24px;
-  }
-
-  .silhouette {
-    bottom: 18%;
-    transform: translateX(-50%) scale(0.75);
-  }
-
-  .hero-title {
-    left: 6%;
-    bottom: 6%;
-    max-width: 88%;
-  }
-
-  .hero-title h1 {
-    font-size: 52px;
-  }
-
-  .hero-title p {
-    max-width: 300px;
-  }
-
-  .hero-index span,
+  .gallery-backdrop,
+  .silhouette,
+  .floor-shadow,
   .hero-caption,
-  .side-note {
+  .side-note,
+  .hero-index span {
     display: none;
   }
 
+  .hero-title {
+    position: relative;
+    left: auto;
+    bottom: auto;
+    max-width: 100%;
+    order: 1;
+    z-index: 4;
+    text-shadow: none;
+  }
+
+  .hero-index {
+    font-size: 10.5px;
+    letter-spacing: 0.12em;
+    color: var(--sage-light);
+  }
+
+  .hero-title h1 {
+    font-size: clamp(38px, 11vw, 52px);
+    line-height: 0.96;
+    margin: 14px 0 12px;
+  }
+
+  .hero-title p {
+    font-size: 14.5px;
+    line-height: 1.68;
+    max-width: 100%;
+    color: #e2e4dc;
+  }
+
+  .hero-actions {
+    margin-top: 20px;
+    flex-wrap: wrap;
+    gap: 16px 24px;
+  }
+
+  .hero-actions button {
+    font-size: 12.5px;
+    padding: 6px 0 8px;
+  }
+
+  .hero-window {
+    position: relative;
+    left: auto;
+    top: auto;
+    transform: none;
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    order: 2;
+    box-shadow: 0 0 0 4px #ffffff0a, 0 18px 42px #0009;
+  }
+
+  .window-bar {
+    height: auto;
+    min-height: 42px;
+    padding: 8px 12px;
+    gap: 8px;
+  }
+
+  .window-bar > span {
+    display: none;
+  }
+
+  .window-tabs button {
+    font-size: 10px;
+    padding: 6px 10px;
+  }
+
+  .window-content {
+    height: auto;
+    min-height: 245px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .window-kicker {
+    font-size: 10px;
+    letter-spacing: 0.11em;
+    line-height: 1.4;
+  }
+
+  .window-art {
+    position: relative;
+    inset: auto;
+    height: 128px;
+    margin: 8px 0;
+  }
+
+  .core-orb {
+    width: 84px;
+    height: 84px;
+  }
+
+  .core-orb span {
+    font-size: 28px;
+  }
+
+  .window-bottom {
+    position: relative;
+    left: auto;
+    right: auto;
+    bottom: auto;
+    align-items: flex-end;
+    gap: 10px;
+    margin-top: 4px;
+  }
+
+  .window-bottom > span {
+    font-size: 9.5px;
+  }
+
+  .window-bottom b {
+    font-size: 23px;
+  }
+
+  .telemetry-grid {
+    gap: 10px;
+  }
+
+  .telemetry-grid button {
+    padding: 12px 13px;
+  }
+
+  .telemetry-grid span {
+    font-size: 10px;
+  }
+
+  .telemetry-grid strong {
+    font-size: 26px;
+  }
+
+  .telemetry-grid small {
+    font-size: 11.5px;
+  }
+
+  .terminal-prompts button {
+    font-size: 11px;
+    padding: 7px 11px;
+  }
+
+  .terminal-output {
+    padding: 13px;
+    font-size: 12px;
+    line-height: 1.7;
+    max-height: 185px;
+  }
+
+  /* Shared mobile typography & spacing */
   .section-pad {
-    padding: 72px 6%;
+    padding: 54px 5.5%;
   }
 
   .section-label {
-    font-size: 8px;
-    gap: 15px;
+    font-size: 10.5px;
+    letter-spacing: 0.1em;
+    gap: 10px;
+    flex-wrap: wrap;
   }
 
   .section-label span:last-child {
     text-align: right;
   }
 
+  h2 {
+    font-size: clamp(32px, 9.2vw, 44px);
+    line-height: 1.04;
+  }
+
+  /* 01 About & Dossier */
+  .intro-grid {
+    padding-top: 32px;
+    gap: 28px;
+  }
+
+  .intro-lead {
+    font-size: 16px;
+    line-height: 1.65;
+    margin: 18px 0 12px;
+  }
+
+  .intro-subcopy {
+    font-size: 14.5px;
+    line-height: 1.75;
+  }
+
+  .quick-contact-pills {
+    margin-top: 20px;
+  }
+
+  .copy-pill {
+    font-size: 11.5px;
+    padding: 10px 13px;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+
+  .dossier-stage::before {
+    inset: 8px -5px -8px 5px;
+  }
+
+  .dossier-bar {
+    padding: 12px 14px;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-size: 10px;
+  }
+
+  .dossier-tabs button {
+    padding: 6px 10px;
+    font-size: 10px;
+  }
+
+  .dossier-banner {
+    height: 122px;
+  }
+
+  .dossier-banner span {
+    font-size: 9.5px;
+    left: 12px;
+    bottom: 10px;
+  }
+
+  .dossier-body {
+    padding: 16px;
+    min-height: 0;
+  }
+
+  .pillar-row {
+    padding: 12px;
+    gap: 10px;
+  }
+
+  .pillar-row span {
+    font-size: 10.5px;
+  }
+
+  .pillar-row strong {
+    font-size: 17px;
+  }
+
+  .pillar-row p {
+    font-size: 13px;
+  }
+
+  .dossier-links a {
+    padding: 13px 14px;
+    gap: 12px;
+  }
+
+  .dossier-links b {
+    font-size: 14px;
+  }
+
+  .dossier-links small {
+    font-size: 11px;
+  }
+
+  .acad-badge strong {
+    font-size: 20px;
+  }
+
+  .acad-badge small {
+    font-size: 13px;
+  }
+
+  .dossier-footer {
+    padding: 11px 14px;
+    flex-wrap: wrap;
+    gap: 6px;
+    font-size: 9.5px;
+  }
+
+  .placard-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin-top: 28px;
+  }
+
+  .placard {
+    padding: 15px 13px;
+  }
+
+  .placard span {
+    font-size: 10px;
+  }
+
+  .placard b {
+    font-size: 17px;
+  }
+
+  .placard small {
+    font-size: 12px;
+    line-height: 1.4;
+  }
+
+  /* 02 Experience Timeline */
+  .experience-header {
+    padding-top: 32px;
+    gap: 14px;
+  }
+
+  .experience-header p {
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  .experience-timeline {
+    margin-top: 30px;
+    padding-left: 32px;
+    gap: 14px;
+  }
+
+  .experience-timeline::before {
+    left: 11px;
+  }
+
+  .timeline-node {
+    left: -32px;
+    top: 18px;
+    width: 24px;
+    height: 24px;
+    font-size: 9.5px;
+  }
+
+  .timeline-card {
+    padding: 18px 16px;
+  }
+
+  .timeline-card:hover,
+  .timeline-card.open {
+    transform: none;
+  }
+
+  .exp-period {
+    font-size: 10.5px;
+  }
+
+  .exp-type {
+    font-size: 10px;
+    padding: 4px 8px;
+  }
+
+  .timeline-card h3 {
+    font-size: 23px;
+    line-height: 1.2;
+  }
+
+  .exp-company {
+    font-size: 13.5px;
+  }
+
+  .timeline-card p {
+    font-size: 13.5px;
+    line-height: 1.68;
+  }
+
+  .exp-tags span {
+    font-size: 10.5px;
+    padding: 5px 9px;
+  }
+
+  .exp-bullets {
+    font-size: 13.5px;
+    line-height: 1.72;
+    padding-left: 16px;
+  }
+
+  /* 03 Selected Work */
   .work-heading,
   .making-heading {
     display: block;
-    padding: 45px 0 30px;
+    padding: 34px 0 24px;
   }
 
   .work-controls,
   .interests-controls,
   .making-heading p {
-    margin-top: 18px;
+    margin-top: 16px;
+    max-width: 100%;
   }
 
-  .placard-grid,
-  .project-grid.three-up,
-  .plaques-grid,
+  .work-heading p,
+  .making-heading p {
+    font-size: 14px;
+    line-height: 1.7;
+  }
+
+  .filter-bar button {
+    padding: 9px 14px;
+    font-size: 11px;
+  }
+
   .project-grid.three-up {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .wall-card:hover {
+    transform: none;
+  }
+
+  .wall-art {
+    height: 195px;
+  }
+
+  .art-year-stamp,
+  .art-badge-stamp,
+  .wall-art small {
+    font-size: 10px;
+  }
+
+  .wall-card-body {
+    padding: 18px 18px 22px;
+  }
+
+  .wall-card-meta {
+    font-size: 10px;
+  }
+
+  .wall-card-body strong {
+    font-size: 26px;
+  }
+
+  .wall-card-subtitle {
+    font-size: 12px;
+  }
+
+  .wall-card-desc {
+    font-size: 14px;
+    line-height: 1.65;
+  }
+
+  .wall-card-stack span {
+    font-size: 10.5px;
+    padding: 5px 9px;
+  }
+
+  /* 04 Technical Stack */
+  .toolkit-console {
+    padding: 20px 16px;
+  }
+
+  .toolkit-title span {
+    font-size: 11px;
+  }
+
+  .toolkit-title small {
+    font-size: 12.5px;
+  }
+
+  .toolkit-tabs button {
+    font-size: 10.5px;
+    padding: 7px 10px;
+  }
+
+  .skill-ribbon {
+    grid-template-columns: 1fr;
+    gap: 10px;
+    padding: 16px 0;
+  }
+
+  .skill-cat-meta span {
+    font-size: 11px;
+  }
+
+  .skill-cat-meta small {
+    font-size: 10px;
+  }
+
+  .skill-chip {
+    font-size: 12px;
+    padding: 8px 12px;
+  }
+
+  .skill-match-banner {
+    font-size: 12px;
+  }
+
+  /* 05 Recognition & Certifications */
+  .recognition-grid {
+    padding-top: 34px;
+    gap: 26px;
+  }
+
+  .recognition-sub {
+    font-size: 14px;
+    line-height: 1.7;
+    max-width: 100%;
+  }
+
+  .recognition-stats {
+    max-width: 100%;
+  }
+
+  .recognition-stats.three-up {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+
+  .recognition-stats div {
+    padding: 12px 10px;
+  }
+
+  .recognition-stats strong {
+    font-size: 24px;
+  }
+
+  .recognition-stats span {
+    font-size: 9.5px;
+    display: block;
+    line-height: 1.35;
+  }
+
+  .honor-inspector {
+    max-width: 100%;
+  }
+
+  .honor-bar {
+    font-size: 10px;
+  }
+
+  .honor-body p {
+    font-size: 13px;
+  }
+
+  .honor-body small {
+    font-size: 10.5px;
+  }
+
+  .plaques-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .plaque-card {
+    padding: 18px 16px;
+    gap: 10px;
+  }
+
+  .plaque-top span,
+  .plaque-top em,
+  .plaque-date {
+    font-size: 10px;
+  }
+
+  .plaque-mid b {
+    font-size: 15.5px;
+  }
+
+  .plaque-mid small {
+    font-size: 13px;
+    line-height: 1.5;
+  }
+
+  .certifications-wrap {
+    margin-top: 40px;
+    padding-top: 26px;
+  }
+
+  .cert-header {
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: 11px;
   }
 
   .cert-grid,
@@ -3364,36 +3860,218 @@ a {
     grid-template-columns: 1fr;
   }
 
-  .personal-grid.bento-5 .personal-card:nth-child(n),
-  .personal-grid.three-up .personal-card:last-child {
-    grid-column: auto;
+  .cert-card {
+    padding: 20px 18px;
+  }
+
+  .cert-top,
+  .cert-footer {
+    font-size: 10px;
+  }
+
+  .cert-card b {
+    font-size: 13px;
+  }
+
+  .cert-card p {
+    font-size: 13.5px;
+    line-height: 1.65;
   }
 
   .cert-card:last-child {
     grid-column: auto;
   }
 
-  .wall-art {
-    height: 215px;
+  /* 06 Hobbies & Interests */
+  .personal-heading {
+    padding-top: 34px;
+    gap: 16px;
   }
 
-  .skill-ribbon {
-    grid-template-columns: 1fr;
+  .personal-heading p {
+    font-size: 14px;
+    line-height: 1.7;
+  }
+
+  .surprise-btn {
+    padding: 9px 13px;
+    font-size: 11px;
+  }
+
+  .personal-grid {
+    gap: 22px;
+    padding-top: 30px;
+  }
+
+  .personal-grid.bento-5 .personal-card:nth-child(n),
+  .personal-grid.three-up .personal-card:last-child {
+    grid-column: auto;
+  }
+
+  .personal-card {
+    min-height: auto;
+  }
+
+  .personal-card:hover,
+  .personal-card.revealed {
+    transform: none;
+  }
+
+  .personal-visual,
+  .personal-grid.bento-5 .personal-card:nth-child(1) .personal-visual,
+  .personal-grid.bento-5 .personal-card:nth-child(2) .personal-visual {
+    height: 185px;
+  }
+
+  .visual-badges span,
+  .visual-badges em {
+    font-size: 10px;
+  }
+
+  .personal-top {
+    padding: 16px 18px 0;
+  }
+
+  .personal-idx {
+    font-size: 10px;
+  }
+
+  .personal-card h3 {
+    font-size: 24px;
+    margin: 10px 18px 8px;
+  }
+
+  .personal-card p {
+    font-size: 13.5px;
+    line-height: 1.68;
+    margin: 0 18px;
+  }
+
+  .personal-note {
+    margin: 14px 18px 18px;
+    font-size: 11px;
+  }
+
+  /* 07 Contact & Footer */
+  .contact-grid {
+    padding-top: 34px;
+    gap: 28px;
+  }
+
+  .contact-section h2 {
+    font-size: clamp(36px, 10.5vw, 52px);
+    margin-bottom: 20px;
+  }
+
+  .dispatch-status {
+    font-size: 10px;
+  }
+
+  .email-cta {
+    font-size: 19px;
     gap: 10px;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+
+  .inline-copy-btn {
+    font-size: 12px;
+    padding: 10px 13px;
+  }
+
+  .quick-composer {
+    padding: 20px 16px;
+  }
+
+  .composer-head span {
+    font-size: 11px;
+  }
+
+  .composer-head small {
+    font-size: 12px;
+  }
+
+  .topic-pills button {
+    font-size: 11px;
+    padding: 7px 11px;
+  }
+
+  .quick-composer input,
+  .quick-composer textarea {
+    font-size: 16px;
+    padding: 12px;
+  }
+
+  .send-btn,
+  .copy-note-btn {
+    flex: 1;
+    justify-content: center;
+    font-size: 11px;
+    padding: 11px 14px;
   }
 
   .footer-bottom {
-    margin-top: 65px;
+    margin-top: 48px;
     align-items: flex-start;
     flex-direction: column;
+    font-size: 10.5px;
+    gap: 14px;
+  }
+
+  .footer-bottom > div {
+    gap: 14px 18px;
+  }
+
+  /* Modal */
+  .modal-backdrop {
+    padding: 10px;
+  }
+
+  .modal-banner .wall-art {
+    height: 140px;
   }
 
   .modal-content {
-    padding: 22px 20px;
+    padding: 20px 16px 24px;
+  }
+
+  .modal-kicker,
+  .modal-tabs button,
+  .modal-highlights span,
+  .modal-stack b,
+  .modal-footer > a,
+  .modal-nav button {
+    font-size: 10.5px;
   }
 
   .project-modal h2 {
-    font-size: 34px;
+    font-size: 28px;
+  }
+
+  .modal-subtitle {
+    font-size: 12px;
+  }
+
+  .project-modal p,
+  .modal-highlights ul,
+  .arch-node p {
+    font-size: 13.5px;
+    line-height: 1.68;
+  }
+}
+
+@media (max-width: 440px) {
+  .placard-grid,
+  .acad-metrics {
+    grid-template-columns: 1fr;
+  }
+
+  .recognition-stats.three-up {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .recognition-stats.three-up div:last-child {
+    grid-column: span 2;
   }
 }
 
