@@ -49,7 +49,7 @@ const NAV_ITEMS = [
 ];
 
 const RAIL_SECTIONS = [
-  { id: "home", code: "00", label: "Exhibition" },
+  { id: "home", code: "00", label: "Home" },
   { id: "about", code: "01", label: "About" },
   { id: "experience", code: "02", label: "Experience" },
   { id: "work", code: "03", label: "Work" },
@@ -437,8 +437,8 @@ export default function App() {
         aria-hidden="true"
       />
 
-      {/* Floating Side Exhibition Rail */}
-      <aside className="exhibition-rail" aria-label="Exhibition floor navigator">
+      {/* Floating Side Navigation Rail */}
+      <aside className="exhibition-rail" aria-label="Section navigator">
         {RAIL_SECTIONS.map((sec) => (
           <button
             key={sec.id}
